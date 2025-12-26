@@ -4,6 +4,8 @@ import "strings"
 
 func AskConfirm(message string) (bool, error) {
 	ctx := newDefaultContext()
+	defer ctx.restoreTerminal()
+
 	return askConfirm(ctx, message)
 }
 
@@ -12,7 +14,7 @@ func askConfirm(ctx *Context, message string) (bool, error) {
 		ctx.io.Write(message)
 		ctx.io.Write(" [y/n] ")
 
-		answer, err := readLineWithInterrupt(ctx.io)
+		answer, err := readLineWithInterrupt(ctx)
 		if err != nil {
 			if err == ErrInterrupted {
 				return false, err

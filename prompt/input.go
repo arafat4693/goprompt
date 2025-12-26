@@ -2,6 +2,8 @@ package prompt
 
 func AskInput(message string) (string, error) {
 	ctx := newDefaultContext()
+	defer ctx.restoreTerminal()
+
 	return askInput(ctx, message)
 }
 
@@ -10,5 +12,5 @@ func askInput(ctx *Context, message string) (string, error) {
 		_ = ctx.io.Write(message)
 		_ = ctx.io.Write(" ")
 	}
-	return readLineWithInterrupt(ctx.io)
+	return readLineWithInterrupt(ctx)
 }

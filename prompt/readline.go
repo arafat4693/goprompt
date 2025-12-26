@@ -2,11 +2,15 @@ package prompt
 
 import "bytes"
 
-func readLineWithInterrupt(io IO) (string, error) {
+func readLineWithInterrupt(ctx *Context) (string, error) {
+	if err := ctx.enableRawMode(); err != nil {
+		return "", err
+	}
+
 	var buf bytes.Buffer
 
 	for {
-		b, err := io.ReadByte()
+		b, err := ctx.io.ReadByte()
 		if err != nil {
 			return "", err
 		}

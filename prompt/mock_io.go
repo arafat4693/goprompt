@@ -1,30 +1,40 @@
 package prompt
 
 type MockIO struct {
-	Inputs  []string
+	Bytes   []byte
 	Outputs []string
 	index   int
 }
 
 func (m *MockIO) ReadLine() (string, error) {
-	if m.index >= len(m.Inputs) {
-		return "", nil
+	start := m.index
+
+	for {
+		if m.index >= len(m.Bytes) {
+			break
+		}
+		if m.Bytes[m.index] == '\n' {
+			break
+		}
+		m.index++
 	}
-	text := m.Inputs[m.index]
-	m.index++
-	return text, nil
+
+	line := string(m.Bytes[start:m.index])
+
+	if m.index < len(m.Bytes) && m.Bytes[m.index] == '\n' {
+		m.index++
+	}
+
+	return line, nil
 }
 
 func (m *MockIO) ReadByte() (byte, error) {
-	if m.index >= len(m.Inputs) {
+	if m.index >= len(m.Bytes) {
 		return '\n', nil
 	}
-	if len(m.Inputs[m.index]) == 0 {
-		m.index++
-		return '\n', nil
-	}
-	b := m.Inputs[m.index][0]
-	m.Inputs[m.index] = m.Inputs[m.index][1:]
+
+	b := m.Bytes[m.index]
+	m.index++
 	return b, nil
 }
 
