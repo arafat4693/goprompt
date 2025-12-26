@@ -12,9 +12,12 @@ func askConfirm(ctx *Context, message string) (bool, error) {
 		ctx.io.Write(message)
 		ctx.io.Write(" [y/n] ")
 
-		answer, err := ctx.io.ReadLine()
+		answer, err := readLineWithInterrupt(ctx.io)
 		if err != nil {
-			return false, nil
+			if err == ErrInterrupted {
+				return false, err
+			}
+			return false, err
 		}
 
 		switch strings.ToLower(strings.TrimSpace(answer)) {

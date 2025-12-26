@@ -10,5 +10,5 @@ func askInput(ctx *Context, message string) (string, error) {
 		_ = ctx.io.Write(message)
 		_ = ctx.io.Write(" ")
 	}
-	return ctx.io.ReadLine()
+	return readLineWithInterrupt(ctx.io)
 }

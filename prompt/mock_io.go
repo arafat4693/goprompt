@@ -15,6 +15,19 @@ func (m *MockIO) ReadLine() (string, error) {
 	return text, nil
 }
 
+func (m *MockIO) ReadByte() (byte, error) {
+	if m.index >= len(m.Inputs) {
+		return '\n', nil
+	}
+	if len(m.Inputs[m.index]) == 0 {
+		m.index++
+		return '\n', nil
+	}
+	b := m.Inputs[m.index][0]
+	m.Inputs[m.index] = m.Inputs[m.index][1:]
+	return b, nil
+}
+
 func (m *MockIO) Write(text string) error {
 	m.Outputs = append(m.Outputs, text)
 	return nil

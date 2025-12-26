@@ -25,6 +25,10 @@ func (t *TerminalIO) ReadLine() (string, error) {
 	return strings.TrimRight(text, "\r\n"), nil
 }
 
+func (t *TerminalIO) ReadByte() (byte, error) {
+	return t.reader.ReadByte()
+}
+
 func (t *TerminalIO) WriteLine(text string) error {
 	_, err := fmt.Fprintln(os.Stdout, text)
 	return err
