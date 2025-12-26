@@ -1,16 +1,18 @@
 package prompt
 
-import (
-	"fmt"
-	"strings"
-)
+import "strings"
 
 func AskConfirm(message string) (bool, error) {
-	for {
-		fmt.Print(message)
-		fmt.Print(" [y/n]")
+	ctx := newDefaultContext()
+	return askConfirm(ctx, message)
+}
 
-		answer, err := AskInput("")
+func askConfirm(ctx *Context, message string) (bool, error) {
+	for {
+		ctx.io.Write(message)
+		ctx.io.Write(" [y/n] ")
+
+		answer, err := ctx.io.ReadLine()
 		if err != nil {
 			return false, nil
 		}
@@ -21,7 +23,7 @@ func AskConfirm(message string) (bool, error) {
 		case "n", "no":
 			return false, nil
 		default:
-			fmt.Println("Please answer y or n.")
+			ctx.io.WriteLine("Please answer y or n.")
 		}
 	}
 }

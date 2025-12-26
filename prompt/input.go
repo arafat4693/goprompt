@@ -1,23 +1,14 @@
 package prompt
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strings"
-)
-
 func AskInput(message string) (string, error) {
-	reader := bufio.NewReader(os.Stdin)
+	ctx := newDefaultContext()
+	return askInput(ctx, message)
+}
 
-	fmt.Print(message)
-	fmt.Print(" ")
-
-	text, err := reader.ReadString('\n')
-	if err != nil {
-		return "", err
+func askInput(ctx *Context, message string) (string, error) {
+	if message != "" {
+		_ = ctx.io.Write(message)
+		_ = ctx.io.Write(" ")
 	}
-
-	text = strings.TrimRight(text, "\r\n")
-	return text, nil
+	return ctx.io.ReadLine()
 }
