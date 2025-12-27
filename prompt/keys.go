@@ -8,6 +8,7 @@ const (
 	KeyCtrlC
 	KeyUp
 	KeyDown
+	KeySpace
 )
 
 func readKey(ctx *Context) (Key, error) {
@@ -24,6 +25,11 @@ func readKey(ctx *Context) (Key, error) {
 	// Enter
 	if b == '\n' || b == '\r' {
 		return KeyEnter, nil
+	}
+
+	// Space
+	if b == 0x20 {
+		return KeySpace, nil
 	}
 
 	if b == 0x1b {
